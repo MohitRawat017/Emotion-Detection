@@ -1,5 +1,106 @@
-/Data/
-/myvenv/
+# =====================
+# Python
+# =====================
 __pycache__/
-/Lib/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+sdist/
+wheels/
+share/python-wheels/
+*.whl
+
+# =====================
+# Virtual Environments
+# =====================
+myvenv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# =====================
+# Jupyter Notebook
+# =====================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# =====================
+# Data & Datasets
+# =====================
+/Data/
 /src/Preprocessing/Data/
+
+# =====================
+# Model Artifacts
+# =====================
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pb
+*.ckpt
+models/
+results/
+logs/
+wandb/
+mlruns/
+
+# =====================
+# Environment & Config
+# =====================
+.env
+.env.local
+*.local
+
+# =====================
+# IDE & Editor
+# =====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# =====================
+# OS Files
+# =====================
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# =====================
+# Logs
+# =====================
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =====================
+# Testing & Coverage
+# =====================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# =====================
+# Type Checkers
+# =====================
+.mypy_cache/
+.pyre/
+.pytype/
