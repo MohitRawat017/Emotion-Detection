@@ -1,19 +1,24 @@
-#  Preprocessing 
-opencv-python
-mtcnn # Face detection
-numpy 
-scikit-learn 
-albumentations # Data augmentation
-tqdm # Progress bars
-tensorflow
+# Preprocessing
+opencv-python==4.12.0.88
+mtcnn==1.0.0
+numpy==2.2.6
+scikit-learn==1.7.2
+albumentations==2.0.8
+tqdm==4.67.1
+tensorflow==2.20.0
 
+# Training
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+torchaudio==2.5.1+cu121
+matplotlib==3.10.7
+seaborn==0.13.2
+pillow==12.0.0
+pandas==2.3.3
+optuna==4.6.0
 
-# Training 
-torch 
-torchvision
-tqdm
-matplotlib
-seaborn
-scikit-learn
-pillow 
-pandas
+# Additional dependencies
+ipykernel==7.1.0
+ipython==9.7.0
+jupyter_client==8.6.3
+jupyter_core==5.9.1
