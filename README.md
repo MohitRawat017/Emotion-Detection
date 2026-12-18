@@ -4,22 +4,23 @@ A deep learning-based emotion detection system that classifies human emotions fr
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Dataset](#dataset)
-- [Model Architecture](#model-architecture)
-- [Results](#results)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+- [Overview](#-overview)
+- [Features](#-features)
+- [Technologies Used](#-technologies-used)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Dataset](#-dataset)
+- [Model Architecture](#-model-architecture)
+- [Results](#-results)
+- [Limitations](#-limitations)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Contact](#-contact)
 
 ## 🔍 Overview
 
-This project implements an emotion detection system capable of recognizing seven human emotions from facial images: **angry, disgust, fear, happy, neutral, sad, and surprise**. The system uses a two-stage transfer learning approach with a pretrained MobileNetV2 backbone, achieving **58.5% test accuracy** on a 7-class classification task.
+This project implements an emotion detection system capable of recognizing seven human emotions from facial images: **angry, disgust, fear, happy, neutral, sad, and surprise**. The system uses a two-stage transfer learning approach with a pretrained MobileNetV2 backbone. The author's local training run reported **58.5% test accuracy** on the 7-class task (artifacts are not committed; see [Results](#-results)).
 
 ## ✨ Features
 
@@ -204,7 +205,9 @@ All hyperparameters are defined in the `Config` class within each script:
 
 ## 📊 Dataset
 
-The system is designed for facial emotion datasets with 7 emotion categories:
+The raw dataset is **not included** in this repository. Place the images before
+running preprocessing. The system is designed for facial emotion datasets with
+7 emotion categories:
 
 - **angry**, **disgust**, **fear**, **happy**, **neutral**, **sad**, **surprise**
 
@@ -270,6 +273,11 @@ Output logits (7 classes)
 
 ## 📈 Results
 
+> **Note:** these numbers are reported from the author's local training run.
+> Checkpoints, `metrics.json`, training plots, and the dataset are git-ignored
+> and not committed, so the results cannot be re-verified from this repository
+> alone. Re-run preprocessing and training to reproduce them.
+
 ### Overall Performance
 
 | Metric | Value |
@@ -296,6 +304,16 @@ Output logits (7 classes)
 - **Disgust** class has the lowest F1-score (0.260) — hardest to detect (small support: 66 samples)
 - **Surprise** class has good recall (0.705) — well-detected
 - Overall accuracy of 58.5% is reasonable for 7-class emotion classification with class imbalance
+
+## ⚠️ Limitations
+
+- **No committed results or weights:** training outputs are git-ignored; see the note under Results.
+- **Dataset not included:** you must supply images in `src/Preprocessing/Data/raw/<emotion>/`.
+- **Preprocessing pipeline:** run preprocessing before training; expected split paths are relative to `src/Preprocessing` and `src/training` respectively.
+- **Hardware:** the CUDA PyTorch pins in `requirements.txt` assume an NVIDIA GPU. Install CPU-only wheels on machines without CUDA.
+- **No automated tests:** this repository contains no test suite.
+
+---
 
 ## 🤝 Contributing
 
